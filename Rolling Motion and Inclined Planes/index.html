@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="description" content="WebXR tabanlı MR/VR fizik deneyi: eylemsizlik momenti ve eğik düzlem geometrisi." />
+  <title>MR/VR Fizik Laboratuvarı</title>
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <aside id="hud" aria-label="Deney kontrol paneli">
+    <header class="hud-header">
+      <div>
+        <span class="eyebrow">WEBXR • FİZİK LABORATUVARI</span>
+        <h1>Yuvarlanma ve Eğik Düzlem</h1>
+      </div>
+      <button id="helpBtn" class="icon-btn" title="Yardım" aria-label="Yardım">?</button>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="table1" role="tab">Masa 1 · Silindirler</button>
+      <button class="tab" data-tab="table2" role="tab">Masa 2 · Pistler</button>
+    </div>
+
+    <section id="table1Panel" class="panel active">
+      <p class="lead">Aynı boyutlu dolu ve boş silindirleri aynı eğimden bırak. Eylemsizlik momentinin iniş süresine etkisini karşılaştır.</p>
+      <div class="metric-grid">
+        <div class="metric"><span>Dolu silindir</span><strong id="solidTime">—</strong></div>
+        <div class="metric"><span>Boş silindir</span><strong id="hollowTime">—</strong></div>
+      </div>
+      <div class="button-grid">
+        <button id="releaseSolid" class="primary">Dolu Silindiri Bırak</button>
+        <button id="releaseHollow">Boş Silindiri Bırak</button>
+        <button id="raceCylinders" class="accent">İkisini Yarıştır</button>
+        <button id="resetCylinders">Sıfırla</button>
+      </div>
+      <div id="cylinderResult" class="result">Silindire tıklayarak da bırakabilirsin.</div>
+    </section>
+
+    <section id="table2Panel" class="panel">
+      <p class="lead">Aynı başlangıç ve bitiş yüksekliğine sahip üç farklı yol geometrisinde aynı topun iniş süresini ölç.</p>
+      <div class="track-times">
+        <button class="track-card" data-track="straight"><span>Düz</span><strong id="straightTime">—</strong></button>
+        <button class="track-card" data-track="convex"><span>Konveks</span><strong id="convexTime">—</strong></button>
+        <button class="track-card" data-track="concave"><span>Konkav</span><strong id="concaveTime">—</strong></button>
+      </div>
+      <div class="button-grid two">
+        <button id="runSelectedTrack" class="accent">Seçili Pistte Bırak</button>
+        <button id="resetBall">Topu Sıfırla</button>
+      </div>
+      <div id="trackResult" class="result">Bir pist seç: Düz, Konveks veya Konkav.</div>
+    </section>
+
+    <footer class="hud-footer">
+      <span>Mouse: döndür · tekerlek: zoom · VR: sol analog ile hareket</span>
+      <span id="xrStatus">XR desteği kontrol ediliyor…</span>
+    </footer>
+  </aside>
+
+  <div id="xrButtons" aria-label="XR modları"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="helpDialog">
+    <h2>Kullanım</h2>
+    <p><strong>Masaüstü:</strong> Sol fare ile kamerayı döndür, tekerlek ile yaklaş. Silindirlere veya pistlerin önündeki fiziksel düğmelere tıklayabilirsin.</p>
+    <p><strong>VR/MR:</strong> HTTPS üzerinden aç. VR ya da AR/MR düğmesine bas. Sol analog çubukla ileri/geri ve sağa/sola hareket et; kontrolcü ışınıyla nesne veya fiziksel düğme üzerine gelip tetik tuşuna bas.</p>
+    <p><strong>Masa 1:</strong> Silindirler kaymadan yuvarlanır. Dolu silindir için I = ½mr², ince cidarlı boş silindir için I = mr² alınır.</p>
+    <p><strong>Masa 2:</strong> Aynı katı küre üç ayrı eğri boyunca yuvarlanır. Hareket, eğri teğeti üzerindeki yerçekimi bileşeniyle gerçek zamanlı hesaplanır.</p>
+    <button id="closeHelp" class="primary">Kapat</button>
+  </dialog>
+
+  <noscript>Bu deney JavaScript gerektirir.</noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
