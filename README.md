@@ -423,3 +423,15 @@ This makes each experiment useful not only as a demo, but also as a learning res
 Choose a license based on how you want the repository to be reused.
 
 For an open-source educational example, the **MIT License** is a common choice.
+
+## Proje hafızası — TahaMCP v1.0
+
+Ortak proje hafızası protokolü: TahaMCP v1.0 (sahip yönetimli).
+
+- [Ajan başlangıcı](AGENTS.md)
+- [Proje durumu](STATUS.md)
+- [Bağlam ve dosya dizini](INDEX.md)
+- [Kararlar](DECISIONS.md)
+- [Medya kayıtları](MEDIA.md)
+
+Mevcut proje kuralları, iş emirleri ve teknik kaynaklar geçerlidir. Bu bölüm bir dağıtım veya ürün sürümü değişikliği değildir.
